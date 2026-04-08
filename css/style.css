@@ -1,0 +1,1379 @@
+*,/*универсал селектор, то есть применяется ко всем элементам*/
+*::before,/*применяется к контенту до */
+*::after {
+    box-sizing: border-box; /*бразуер считает padding и border внутри ширины элемента*/
+    margin: 0; /*внешний отступ, типа расстояние до других блоков*/
+    padding: 0;/*внутренний оступ, от границы элемента до контента*/
+}
+/*КАСТОМНЫЕ СВОЙСТВА (CSS переменные) */
+:root {
+  --color-white: #ffffff;
+  --color-black: #111111;
+  --color-dark: #1F1F1F;
+  --color-gray-dark: #555555;
+  --color-gray-light: #999999;
+  --color-accent: #E0F391;
+  --color-button-default: #1F1F1F;
+  --color-button-hover: #3a3a3a;
+  --color-button-active: #E0F391;
+}
+html {
+    font-size: 16px; 
+}
+
+body {
+    font-family: 'DM Sans', sans-serif; /*основной шрифт, запасной*/
+    background-color: #ffffff; /*цвет фона*/
+    color:#111111; /*цвет текста*/
+    line-height: 1.6; /*межстрочный интервал*/
+}
+
+a {
+    text-decoration: none; /*без подчеркивани ссылки*/
+    color: inherit; /*цвет как у текста*/
+}
+
+img {
+    display: block; /*убирает лишний остут снизу*/
+    max-width: 100%;/*картинка не выходит за контейнер*/
+}
+
+.container {
+    max-width: 1200px; /*максимальная ширина элемента*/
+    margin: 0 auto; /*оступ снизу и сверху 0, слева/справа-центр*/
+    padding: 0 40px;
+}
+
+/* ===== HEADER ===== */
+.header {
+    background-color: #ffffff;  
+}
+
+.header__container {
+    height: 75px; 
+    display: flex;/*элементы в одной выстраиваются в одну строку, но ими можно управлять*/
+    justify-content: space-between;/*выравние вдоль оси: 1 к началу, последнйи к концу, остальные между ними распределяются*/
+    align-items: center;/*выравние по вертикали: по центру поперечной оси*/
+}
+
+.header__logo-image {
+    width: 147px;/*ширина картинки логотипа*/
+    height: 31px;/*соотвественно высота*/
+    object-fit: contain;/*свойство масштабирования и размещения: картинка вписывается в контейнер, сохраняя пропорции*/
+}
+
+.header__nav-list {
+    display: flex; /*элемент отображается в гибком контейнере*/
+    gap: 40px;/*интервал в контейнере между элементами*/
+    list-style: none;/*убирает маркеры списка, типа точки у li*/
+}
+
+.header__nav-link {
+    font-size: 14px;
+    font-weight: 400;/*жирность шрифта: норма*/
+    color: #555555;
+}
+
+/* ===== HERO ===== */
+.hero {
+    padding: 80px 0 72px;/*внтур оступ: сверху, справа/слева, снизу*/
+    position: relative; /*нужно для позиционирования слайдера внутри*/
+    overflow: hidden; /*обрезаем всё что выходит за блок*/
+}
+
+/* --- SWIPER: слайдер фона --- */
+/* Слайдер растягивается на весь hero и находится ЗА текстом */
+.hero__slider {
+    position: absolute; /*выпадает из потока и накрывает весь блок*/
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0; /*под текстом*/
+}
+
+.hero__slider .swiper-slide {
+    width: 100%;
+    height: 100%;
+}
+
+/* Картинки слайдера — растягиваем на весь слайд */
+.hero__slider .swiper-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /*заполняет область, обрезая лишнее, пропорции сохраняются*/
+    display: block;
+    opacity: 0.6; /*делаем фон полупрозрачным чтобы текст читался*/
+}
+
+/* Точки (pagination) Swiper — поднимаем над фоном */
+.hero__slider .swiper-pagination {
+    bottom: 20px;
+    z-index: 2; /*выше контейнера текста*/
+}
+
+.hero__slider .swiper-pagination-bullet {
+    background: #1F1F1F;
+    opacity: 0.4;
+    width: 8px;
+    height: 8px;
+}
+
+.hero__slider .swiper-pagination-bullet-active {
+    background: #1F1F1F;
+    opacity: 1;
+}
+
+/* Текстовый контейнер hero должен быть ПОВЕРХ слайдера */
+.hero__container {
+    position: relative;
+    z-index: 1; /*выше слайдера*/
+}
+
+.hero__title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 72px;
+    line-height: 90px;
+    letter-spacing: 0.2px;/*интервал между буквами*/
+    color: #6d6c6c;
+    width: 935px;
+    height: 270px;
+    margin-left: 10px;/*оступ слева*/
+    margin-bottom: 48px;/*оступ снизу*/
+    border-radius: 30px; /*скругление углов*/
+    position: relative; /*позиция отностиельно своего исходного положения*/
+    top: -10px; /*сдвиг вверх - мне тут не понравилось как распологается по итоуг*/
+}
+
+.hero__text-group {
+    display: flex;
+    gap: 40px;/* расстояние между текст - блоками*/
+    justify-content: flex-end;/* прижимаем всё к правому краю */
+    margin-left: auto;/* сдвигаем весь блок вправо */
+    width: fit-content;/* ширина подстаивается под содержимое */
+    position: relative;
+    top: 2px;                 
+}
+
+.hero__text {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;        
+    line-height: 24px;
+    letter-spacing: 0.2px;
+    color: #1F1F1F;
+    width: 347px;
+    height: 168px;
+    margin: 0;
+    padding: 0;
+    opacity: 1;
+}
+.hero__text--secondary {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0.2px;
+    color: #1F1F1F;
+    width: 348px;
+    height: 120px;
+    margin: 0;
+    padding: 0;
+    opacity: 1;
+}
+
+/* ===== RECENT WORK ===== */
+.recent-work {
+    padding: 80px 0;/*сверху снизу и по бокам 0*/
+}
+
+.recent-work__header {
+    position: relative;
+    width: 100%;/*полностью заполняет ширину контейнера*/
+    height: 73px;
+    margin-bottom: 32px;
+    margin-left: 40px;
+}
+
+.recent-work__word {
+    position: absolute;/* абсолютное позиционирование - элементы выпадают из потока и накладываются друг на друга */
+    line-height: 72.5px;
+    letter-spacing: 0.2px;
+    color: #1F1F1F;
+}
+
+.recent-work__word--recent {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 58px;
+    width: 209px;
+    height: 73px;
+    left: 0;/*позия слева от края контейнера 0*/
+    top: 0;
+}
+
+.recent-work__word--work {
+    font-family: 'Libre Baskerville', serif;
+    font-weight: 400;
+    font-size: 52px;
+    width: 135px;
+    height: 73px;
+    left: 209px;
+    top: 1px;
+}
+
+.recent-work__layout {
+    display: flex;
+    gap: 80px;/*расстояние между колонками*/
+}
+
+.recent-work__col {
+    flex: 1;/* колонки будут одинаковой ширины и занимают всё доступное пространство */
+    display: flex;
+    flex-direction: column;/*распологаются вертикально*/
+    gap: 64px;/*между карточками*/
+}
+
+.work-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.work-card__image {
+    width: 520px;/*все картинки одинаковой ширины*/
+    object-fit: cover;/*заполнение контейнера картинкой*/
+    display: block;
+}
+/*модификаторы высоты для картинок*/
+.work-card__image--tall {
+    height: 720px;
+}
+
+.work-card__image--medium {
+    height: 763.75px;
+}
+
+.work-card__image--small {
+    height: 570.7px;
+}
+/*:nth-child(2) - выбирает ВТОРОЙ ДОЧЕРНИЙ элемент */
+/* Это значит: 
+       1. Найти .work-card, который является ВТОРЫМ ребёнком в своём родителе
+       2. Внутри него найти .work-card__image--medium
+       3. Применить к нему эти стили */
+.work-card:nth-child(2) .work-card__image--medium {
+    height: 763.75px;
+}
+
+.work-card:nth-child(3) .work-card__image--medium {
+    height: 575.23px;
+}
+
+.recent-work__col--right .work-card:nth-child(2) .work-card__image--small {
+    height: 629.83px;
+}
+
+.recent-work__col--right .work-card:nth-child(3) .work-card__image--small {
+    height: 688.98px;
+}
+
+.work-card__divider {/*линия под картинкой*/
+    width: 520px;
+    height: 1px;
+    background-color: #2b2929;
+    margin: 16px 0 12px 0;/*отствп сверху 16 и снизу 12*/
+}
+
+.work-card__title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 23px;
+    line-height: 33.6px;
+    letter-spacing: 0.2px;
+    color: #1F1F1F;
+    height: 34px;
+    margin: 0 0 4px 0;
+    position: relative;
+    top: 9px;
+    white-space: nowrap;/*текст не переносится на новую строку*/
+}
+/*индивилуальная ширина для каждого заголовка*/
+.work-card:nth-child(1) .work-card__title {
+    width: 174px;
+}
+
+.work-card:nth-child(2) .work-card__title {
+    width: 109px;
+}
+
+.work-card:nth-child(3) .work-card__title {
+    width: 177px;
+}
+
+.recent-work__col--right .work-card:nth-child(1) .work-card__title {
+    width: 188px;
+}
+
+.recent-work__col--right .work-card:nth-child(2) .work-card__title {
+    width: 175px;
+}
+
+.recent-work__col--right .work-card:nth-child(3) .work-card__title {
+    width: 172px;
+}
+
+.work-card__tags {/*теги под заголовком*/
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: 0.2px;
+    color: #666666;
+    margin: 0;
+}
+
+.recent-work__link {/*кнопка see all work*/
+    display: inline-block;/* строчно-блочный элемент (можно задавать ширину/высоту) */
+    width: 166px;
+    height: 45px;
+    background-color: #1F1F1F;
+    color: #FFFFFF;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    text-align: center;/*ntrcn gj wtynhe*/
+    line-height: 45px;
+    text-decoration: none;/*без почеркивания*/
+    margin-top: 48px;/*отспут сверху*/
+}
+
+/* ===== STATS ===== */
+.stats {
+    padding: 80px 0;
+    background-color: #F7F6F3;
+}
+
+.stats__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex; /* флекс для двух колонок */
+    gap: 64px;
+}
+
+.stats__left {
+    flex: 1;/* левая колонка занимает 1 часть пространства */
+}
+
+.stats__title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    font-size: 44px;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: #1F1F1F;
+    margin: 0;
+}
+
+.stats__right {
+    flex: 1;/* правая колонка тоже занимает 1 часть (равные колонки) */
+}
+
+.stats__divider {
+    width: 544px;
+    height: 1px;
+    background-color: #6D6B67;
+    margin-bottom: 24px;
+}
+
+.stats__text {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 27px;
+    letter-spacing: 0.2px;
+    color: #555555;
+    margin-bottom: 48px; /* отступ до сетки с цифрами */
+    max-width: 522px;/* текст не шире этого значения */
+}
+
+.stats__grid {
+    display: grid;/*сетка для цифр*/
+    grid-template-columns: repeat(2, 1fr);/* 2 колонки одинаковой ширины */
+    gap: 32px 16px;/* отступы: 32px по вертикали, 16px по горизонтали */
+}
+
+.stats__number {
+    font-family: 'Libre Baskerville', serif;
+    font-weight: 400;
+    font-size: 72px;
+    line-height: 72px;
+    letter-spacing: 0.2px;
+    color: #1F1F1F;
+    display: block;
+}
+
+.stats__label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: 0.2px;
+    color: #999999;
+    margin-top: 8px;
+    display: block;/*на новой строке чтобы был*/
+}
+/*ABOUT*/
+.about-values {
+    width: 1200px;
+    height: 638px;
+    margin: 0 auto;
+    background-color: #FFFFFF;
+    display: flex;
+    align-items: center;/* вертикальное центрирование содержимого */
+}
+
+.about-values__container {
+    width: 1152px;
+    height: 527px;
+    margin: 0 auto;
+    display: flex;
+    gap: 80px;/*расстояние между левой и правой частью*/
+}
+
+/* Левая часть (672×527) */
+.about-values__left {
+    width: 672px;
+    height: 527px;
+    display: flex;
+    flex-direction: column;
+}
+
+.about-values__main-text {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 30px;
+    letter-spacing: 0.2px;
+    color: #1F1F1F;
+    width: 639px;
+    height: 180px;
+    margin: 0 0 35.83px 15.95px;
+}
+
+.about-values__columns {
+    display: flex;/*еще две колонки внтури левой части*/
+    gap: 40px;
+}
+
+.about-values__col {
+    flex: 1;/*колонки равной ширины*/
+}
+
+.about-values__col-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 19px;
+    line-height: 30px;
+    letter-spacing: 0.2px;
+    color: #1F1F1F;
+    width: 71px;
+    height: 30px;
+    margin: 0 0 43.83px -0.05px;
+    position: relative;
+    top: -0.17px;
+}
+
+.about-values__col-text {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0.2px;
+    color: #1F1F1F;
+    width: 297px;
+    height: 216px;
+    margin: 0 0 0 -0.05px;
+}
+/*для последней колонки в левой части*/
+.about-values__col:last-child .about-values__col-text {
+    width: 287px;
+    height: 168px;
+}
+
+/* Правая часть */
+.about-values__right {
+    width: 400px;
+    height: 527px;
+    display: flex;
+    flex-direction: column;
+}
+
+.about-values__title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 37px;
+    line-height: 49.4px;
+    letter-spacing: 0.2px;
+    color: #1F1F1F;
+    width: 186px;
+    height: 50px;
+    margin: -1.17px 0 48.83px 0;
+    white-space: nowrap;/* текст в одну строку */
+}
+/* Стили для <br> (переноса строки) внутри заголовка */
+.about-values__title br {
+    display: block;
+    content: "";/*пусто*/
+    margin: 0;
+}
+/* Стили для последнего спана в заголовке (где "stronger than ever") */
+.about-values__title span:last-child {
+    font-family: 'Libre Baskerville', serif;
+    font-weight: 400;
+    font-size: 33px;
+    line-height: 49.4px;
+    letter-spacing: 0.2px;
+    color: #1F1F1F;
+    width: 316px;
+    height: 50px;
+    display: inline-block; /* строчно-блочный */
+}
+
+.about-values__link {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 1.5;
+    letter-spacing: 0.2px;
+    color: #1F1F1F;
+    margin-top: 20px;
+    cursor: default;/* курсор-стрелка, а не указатель (не кликабельно) */
+}
+/* ===== CLIENTS ===== */
+.clients {
+    background-color: #F7F6F3;
+    width: 100%;
+    height: 487px;
+    margin: 0 auto;
+    padding: 64px 0;
+    text-align: center;
+}
+
+.clients__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.clients__title {
+    font-family: 'Libre Baskerville', serif;
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 49.4px;
+    letter-spacing: 0.2px;
+    color: #1F1F1F;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.clients__image {
+    width: 1120px;
+    height: 185px;
+    display: block;
+    margin: 0 auto;
+}
+
+/*CTA*/
+.cta {
+    background-color: #E0F391;
+    width: 100%;
+    height: 158px;
+    padding: 0;
+}
+
+.cta__container {
+    max-width: 1200px;
+    height: 158px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+/* Псевдоэлемент ::before - создаёт линию ДО содержимого .cta__container */
+.cta__container::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    left: 40px;
+    width: 1120px;
+    height: 1px;
+    background-color: #6D6B67;
+}
+
+.cta__title {
+    font-family: 'Libre Baskerville', serif;
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 42px;
+    color: #1F1F1F;
+    margin: 0;
+}
+
+.cta__button {
+    display: inline-block;
+    width: 165px;
+    height: 45px;
+    background-color: #1F1F1F;
+    color: #FFFFFF;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    text-align: center;
+    line-height: 45px;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    pointer-events: none; /* отключает все клики по элементу */
+    cursor: default; /* курсор будет стрелочкой, а не пальцем */
+}
+
+/* FOOTER */
+.footer {
+    background-color: #1F1F1F;
+    width: 100%;
+    padding: 56px 0 32px;
+}
+
+.footer__container {
+    max-width: 1200px;/*ограничение ширины*/
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+}
+
+.footer__divider {
+    width: 401px;
+    height: 1px;
+    background-color: #6D6B67;
+    position: absolute;
+    top: 41px;
+    left: 0;
+}
+
+.footer__top {
+    display: grid;/*сетка для колонок*/
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;/* 4 колонки разной ширины*/
+    gap: 32px;
+    padding-top: 60px;
+    padding-bottom: 48px;
+}
+
+.footer__logo {
+    width: 147px;
+    height: 31px;
+    object-fit: contain;/* логотип вписывается без искажений */
+    margin-bottom: 16px;
+}
+
+.footer__tagline {
+    font-family: 'Libre Baskerville', serif;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 33.6px;
+    letter-spacing: 0.2px;
+    color: #FFFFFF;
+    width: 171px;
+    height: 34px;
+    margin-top: 111.17px;
+    margin-left: 16px;
+}
+
+.footer__col {
+    width: 159.92px;
+    height: 192px;
+}
+
+.footer__col:last-child {
+    height: 128px;
+}
+
+.footer__col-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 22.4px;
+    letter-spacing: 0.2px;
+    color: #FFFFFF;
+    margin-bottom: 9px;
+}
+
+.footer__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer__list-item {
+    margin-bottom: 9px;/*между списками*/
+}
+
+.footer__link {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 22.4px;
+    letter-spacing: 0.2px;
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.footer__bottom {
+    padding-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #333;
+}
+
+.footer__copyright {
+    font-size: 11px;
+    color: #f1efef;
+}
+
+.footer__bottom-links {
+    display: flex;
+    gap: 16px;
+}
+
+.footer__bottom-link {
+    font-size: 11px;
+    color: #fffcfc;
+    text-decoration: none;
+}
+/*ХОВЕР-ЭФФЕКТЫ ДЛЯ ССЫЛОК И КНОПОК */
+
+/* Ссылки в шапке */
+.header__nav-link {
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: inline-block;
+}
+.header__nav-link:focus {
+  color: #000000;
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+.header__nav-link:hover {
+  color: var(--color-dark);
+  transform: translateY(-1px);
+}
+.header__nav-link:active {
+  color: var(--color-accent);
+  transform: translateY(1px);
+}
+
+/* Кнопка See all work */
+.recent-work__link {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.recent-work__link:focus {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+  background-color: #4a4a4a;
+}
+.recent-work__link:hover {
+  background-color: var(--color-button-hover);
+  transform: translateY(-2px);
+}
+.recent-work__link:active {
+  background-color: var(--color-button-active);
+  color: var(--color-dark);
+  transform: translateY(1px);
+}
+
+/* Кнопка Get in touch */
+.cta__button {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.cta__button:focus {
+  outline: 3px solid var(--color-dark);
+  outline-offset: 3px;
+  background-color: #4a4a4a;
+}
+.cta__button:hover {
+  background-color: var(--color-button-hover);
+  transform: translateY(-2px);
+}
+.cta__button:active {
+  background-color: var(--color-button-active);
+  color: var(--color-dark);
+  transform: translateY(1px);
+}
+
+/* Ссылка More about us */
+.about-values__link {
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: inline-block;
+}
+.about-values__link:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+.about-values__link:hover {
+  color: var(--color-gray-dark);
+  transform: translateX(5px);
+}
+.about-values__link:active {
+  color: var(--color-accent);
+}
+
+/* Ссылки в футере */
+.footer__link {
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+.footer__link:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  color: var(--color-accent);
+}
+.footer__link:hover {
+  color: var(--color-accent);
+  transform: translateX(3px);
+}
+.footer__link:active {
+  color: var(--color-gray-light);
+}
+
+/*FORM */
+.form-section {
+  padding: 80px 0;
+  background-color: #FFFFFF;
+}
+.form__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+.form__title {
+  font-family: 'Inter', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #1F1F1F;
+  text-align: center;
+  margin-bottom: 40px;
+}
+.contact-form {
+  max-width: 500px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.form-group {
+  margin-bottom: 20px;
+}
+.form-group label {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #1F1F1F;
+  margin-bottom: 8px;
+}
+.form-group input {
+  width: 100%;
+  padding: 12px 16px;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+.form-group input:focus {
+  outline: none;
+  border-color: #1F1F1F;
+  box-shadow: 0 0 0 3px rgba(31,31,31,0.1);
+}
+.form-group input::placeholder {
+  color: #aaaaaa;
+}
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #1F1F1F;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.submit-btn:focus {
+  outline: 3px solid #E0F391;
+  outline-offset: 2px;
+  background-color: #3a3a3a;
+}
+.submit-btn:hover {
+  background-color: #3a3a3a;
+  transform: translateY(-2px);
+}
+.submit-btn:active {
+  background-color: #E0F391;
+  color: #1F1F1F;
+  transform: translateY(1px);
+}
+
+
+/*
+   АДАПТИВ
+   убираем все фиксированные px-ширины/высоты на элементах,
+   которые мешают резиновой вёрстке, заменяем на 100% / auto / clamp.
+   Брейкпоинты: 1024 → 768 → 480 → 320*/
+
+/* --- 1024px: планшет горизонтальный --- */
+@media (max-width: 1024px) {
+
+  /* контейнер чуть уже — меньше боковых полей */
+  .container {
+    padding: 0 24px;
+  }
+
+  /* hero: заголовок перестаёт быть фиксированным */
+  .hero__title {
+    font-size: 52px;
+    line-height: 64px;
+    width: 100%; /*заголовок занимает всю доступную ширину контейнера*/
+    height: auto; /*высота подстраивается под текст*/
+    margin-left: 0;
+    top: 0;
+  }
+
+  .hero__text-group {
+    width: 100%;
+    top: 0;
+  }
+
+  .hero__text,
+  .hero__text--secondary {
+    width: 45%; /*каждый блок занимает половину ширины*/
+    height: auto;
+  }
+
+  /* карточки recent-work: убираем жёсткие пиксели */
+  .work-card__image {
+    width: 100%; /*картинка растягивается на колонку*/
+  }
+
+  .work-card__image--tall    { height: 500px; }
+  .work-card__image--medium  { height: 480px; }
+  .work-card__image--small   { height: 400px; }
+
+  /* nth-child переопределения тоже обнуляем */
+  .work-card:nth-child(2) .work-card__image--medium,
+  .work-card:nth-child(3) .work-card__image--medium,
+  .recent-work__col--right .work-card:nth-child(2) .work-card__image--small,
+  .recent-work__col--right .work-card:nth-child(3) .work-card__image--small {
+    height: auto;
+    aspect-ratio: 3/4; /*пропорция 3:4 — картинка масштабируется пропорционально*/
+  }
+
+  /* разделитель под картинкой */
+  .work-card__divider {
+    width: 100%;
+  }
+
+  /* заголовки карточек */
+  .work-card__title {
+    white-space: normal; /*разрешаем перенос если не помещается*/
+    height: auto;
+  }
+  .work-card:nth-child(1) .work-card__title,
+  .work-card:nth-child(2) .work-card__title,
+  .work-card:nth-child(3) .work-card__title,
+  .recent-work__col--right .work-card:nth-child(1) .work-card__title,
+  .recent-work__col--right .work-card:nth-child(2) .work-card__title,
+  .recent-work__col--right .work-card:nth-child(3) .work-card__title {
+    width: auto;
+  }
+
+  /* stats: разделитель не шире колонки */
+  .stats__divider {
+    width: 100%;
+  }
+
+  /* about: секция перестаёт быть фиксированной 1200px */
+  .about-values {
+    width: 100%;
+    height: auto;
+    padding: 64px 0;
+  }
+
+  .about-values__container {
+    width: 100%;
+    height: auto;
+    gap: 48px;
+  }
+
+  .about-values__left {
+    width: auto; /*растягивается*/
+    height: auto;
+  }
+
+  .about-values__main-text {
+    width: 100%;
+    height: auto;
+    margin: 0 0 32px 0;
+  }
+
+  .about-values__col-text,
+  .about-values__col:last-child .about-values__col-text {
+    width: 100%;
+    height: auto;
+  }
+
+  .about-values__right {
+    width: 260px; /*сжимаем правую часть, но не убираем*/
+    height: auto;
+    flex-shrink: 0;
+  }
+
+  .about-values__title {
+    white-space: normal;
+    width: auto;
+    height: auto;
+  }
+
+  /* clients: картинка логотипов не шире контейнера */
+  .clients {
+    height: auto;
+    padding: 48px 0;
+  }
+
+  .clients__image {
+    width: 100%;
+    height: auto;
+  }
+
+  /* cta: линия сверху по ширине контейнера */
+  .cta__container::before {
+    width: calc(100% - 48px); /*ширина = контейнер минус padding с обоих сторон*/
+    left: 24px;
+  }
+
+  /* footer: колонки чуть теснее */
+  .footer__col {
+    width: auto;
+    height: auto;
+  }
+
+  .footer__tagline {
+    width: auto;
+  }
+}
+
+/* --- 768px: планшет вертикальный --- */
+@media (max-width: 768px) {
+
+  .container {
+    padding: 0 20px;
+  }
+
+  /* header: навигация переносится под лого */
+  .header__container {
+    height: auto;
+    flex-direction: column; /*лого и nav в столбик*/
+    align-items: flex-start;
+    padding: 16px 0;
+    gap: 12px;
+  }
+
+  .header__nav-list {
+    gap: 16px;
+    flex-wrap: wrap; /*пункты переносятся если не помещаются в строку*/
+  }
+
+  /* hero */
+  .hero {
+    padding: 48px 0 56px; /*чуть больше снизу для точек слайдера*/
+  }
+
+  .hero__title {
+    font-size: 38px;
+    line-height: 50px;
+    margin-bottom: 32px;
+  }
+
+  .hero__text-group {
+    flex-direction: column; /*два блока текста становятся в столбик*/
+    gap: 20px;
+    justify-content: flex-start;
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .hero__text,
+  .hero__text--secondary {
+    width: 100%; /*текстовые блоки на полную ширину*/
+    height: auto;
+  }
+
+  /* recent work */
+  .recent-work {
+    padding: 48px 0;
+  }
+
+  .recent-work__header {
+    margin-left: 0;
+    height: auto;
+    margin-bottom: 24px;
+  }
+
+  /* заголовок "Recent work" — убираем абсолютное позиционирование */
+  .recent-work__word {
+    position: static; /*возвращаем в поток документа*/
+    display: inline;
+    line-height: 1.2;
+  }
+
+  .recent-work__word--recent {
+    font-size: 42px;
+    width: auto;
+    height: auto;
+  }
+
+  .recent-work__word--work {
+    font-size: 38px;
+    width: auto;
+    height: auto;
+    left: auto; /*сбрасываем абсолютный сдвиг*/
+    top: auto;
+  }
+
+  /* колонки карточек — в одну колонку */
+  .recent-work__layout {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .work-card__image--tall,
+  .work-card__image--medium,
+  .work-card__image--small {
+    height: auto;
+    aspect-ratio: 4/3; /*стандартная пропорция — выглядит аккуратно*/
+  }
+
+  /* stats: в столбик */
+  .stats__container {
+    flex-direction: column;
+    gap: 40px;
+    padding: 0 20px;
+  }
+
+  .stats__title {
+    font-size: 34px;
+  }
+
+  .stats__number {
+    font-size: 52px;
+    line-height: 56px;
+  }
+
+  .stats__text {
+    max-width: 100%;
+    margin-bottom: 32px;
+  }
+
+  /* about: в столбик */
+  .about-values__container {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .about-values__right {
+    width: 100%;
+  }
+
+  .about-values__col-title {
+    width: auto;
+    height: auto;
+    margin: 0 0 16px 0;
+    top: 0;
+  }
+
+  /* clients */
+  .clients__title {
+    font-size: 24px;
+    line-height: 1.4;
+  }
+
+  /* cta: в столбик по центру */
+  .cta {
+    height: auto;
+    padding: 36px 0;
+  }
+
+  .cta__container {
+    height: auto;
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+
+  /* убираем линию сверху — при столбике она смотрится плохо */
+  .cta__container::before {
+    display: none;
+  }
+
+  /* footer: сетка 2 колонки */
+  .footer__top {
+    grid-template-columns: 1fr 1fr;
+    padding-top: 32px;
+    padding-bottom: 32px;
+    gap: 24px;
+  }
+
+  /* бренд занимает всю ширину первой строки */
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer__tagline {
+    margin-top: 12px;
+    margin-left: 0;
+    width: auto;
+    height: auto;
+  }
+
+  .footer__col:last-child {
+    height: auto;
+  }
+}
+
+/* --- 480px: смартфон --- */
+@media (max-width: 480px) {
+
+  .container {
+    padding: 0 16px;
+  }
+
+  /* header */
+  .header__nav-list {
+    gap: 10px;
+  }
+
+  .header__nav-link {
+    font-size: 13px;
+  }
+
+  /* hero */
+  .hero__title {
+    font-size: 28px;
+    line-height: 38px;
+    margin-bottom: 24px;
+  }
+
+  /* recent-work заголовок ещё меньше */
+  .recent-work__word--recent {
+    font-size: 32px;
+  }
+
+  .recent-work__word--work {
+    font-size: 28px;
+  }
+
+  /* stats: числа поменьше */
+  .stats__number {
+    font-size: 40px;
+    line-height: 44px;
+  }
+
+  .stats__title {
+    font-size: 26px;
+  }
+
+  /* about: колонки custom/beautiful — в столбик */
+  .about-values__columns {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .about-values__title {
+    font-size: 28px;
+    line-height: 1.3;
+    margin: 0 0 32px 0;
+  }
+
+  /* footer: одна колонка */
+  .footer__top {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .footer__bottom-links {
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+  }
+
+  /* form */
+  .contact-form {
+    padding: 24px 16px;
+  }
+
+  .form__title {
+    font-size: 24px;
+  }
+}
+
+/* --- 320px: минимальная ширина по заданию --- */
+@media (max-width: 320px) {
+
+  .container {
+    padding: 0 12px;
+  }
+
+  .hero__title {
+    font-size: 22px;
+    line-height: 30px;
+  }
+
+  /* навигация: в столбик при совсем маленьком экране */
+  .header__nav-list {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .recent-work__word--recent {
+    font-size: 26px;
+  }
+
+  .recent-work__word--work {
+    font-size: 22px;
+  }
+
+  .stats__number {
+    font-size: 32px;
+    line-height: 36px;
+  }
+
+  .about-values__title {
+    font-size: 22px;
+  }
+
+  .cta__title {
+    font-size: 20px;
+  }
+}
